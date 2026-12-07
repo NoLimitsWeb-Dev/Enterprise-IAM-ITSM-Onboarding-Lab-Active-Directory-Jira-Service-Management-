@@ -245,42 +245,84 @@ Now Let's return to the project to build the portal intake form.
 <img width="1917" height="912" alt="image" src="https://github.com/user-attachments/assets/4e993b2b-9d39-4abc-8fd4-3bccba121426" />
 
 7. On the main page that opens on the right and click the Create request type button in the top-right corner.
+8. Choose Create blank (in the dropdown menu).
+
+<img width="1912" height="903" alt="image" src="https://github.com/user-attachments/assets/dffc793a-cddc-4819-ad40-9d1aea000d2e" />
 
 ---
 
-### Step 3: Create Apex Bank Staff Onboarding
+### Fill in the Creation Pop-Up
 
-1. Click the blue Create request type button in the top-right corner.
+1. Name: Apex Bank Staff Onboarding
 
-2. Fill in the details:
-	• Name: Apex Bank Staff Onboarding
-	• Description: Request Active Directory account creation and RBAC access for new Apex Commercial Bank HQ employees.
-	• Work type: Select Service Request with Approvals (if listed) or Service Request.
-	• Portal group: Check Logins and accounts (or General) and click Create.
+2. Description: Request Active Directory account creation and RBAC access for new Apex Commercial Bank HQ employees.
+
+3. Work type: Choose [System] Service request with approvals (if listed) or [System] Service request.
+
+<img width="1915" height="912" alt="image" src="https://github.com/user-attachments/assets/a75f8eda-7c35-4338-bb28-c14b65d230aa" />
+
+4. Portal group: Check Logins and accounts (or General) and click Add to Space to open the Request form editor.
+
+<img width="1917" height="908" alt="image" src="https://github.com/user-attachments/assets/12a45568-af35-4b31-8c32-4f5b7df3b32b" />
+
+---
+
+### Add Your Custom Fields: 
+
+Once the editor opens, drag these fields from the right-hand sidebar onto your form:
+
+1. Click on Summary in the center form box, change its Display name to Full Name, and add a brief help description like Enter First and Last Name (e.g., Toluwalase Adeyemi).
+
+2. Click and drag Approvers into the center box underneath Summary.
+
+3. Save Changes: Click Save changes at the bottom.
+
+<img width="1916" height="906" alt="image" src="https://github.com/user-attachments/assets/f43c7e1b-00f0-400a-9793-da8b17f82fba" />
+
+4. Move your mouse to the bottom-left corner of the screen and click Screens.
+
+<img width="1906" height="907" alt="image" src="https://github.com/user-attachments/assets/6807e6ec-cb4d-4031-8239-915141009a54" />
+
+5. Click the small > arrow next to ABISD: Jira Service Management: Request Fulfilment Screen Scheme.
+
+<img width="1917" height="906" alt="image" src="https://github.com/user-attachments/assets/9f204076-c5f5-42a8-acbb-a1ea24a7263d" />
+
+6. Click the first blue link: ABISD: Jira Service Management: Request Fulfilment Create Issue Screen (next to Create issue).
+
+<img width="1917" height="907" alt="image" src="https://github.com/user-attachments/assets/9d0e3370-1596-455b-8cad-3732eecd0dd6" />
+
+7. Scroll to the bottom of the field list that opens, click Select Field, and add Employee ID, Department, and Job Title one by one.
+
+<img width="1900" height="902" alt="image" src="https://github.com/user-attachments/assets/8c53e474-1a97-4361-b5d5-1869f1419cb5" />
+
+---
 
 
+### Let's Jump Straight Back to the Form Right Now
 
+1. Click Service requests.
 
+<img width="1917" height="887" alt="image" src="https://github.com/user-attachments/assets/cc29112e-0463-4aea-b7f4-d70701153604" />
 
+2. Open Apex Bank Staff Onboarding. Click on your Apex Bank Staff Onboarding request type to open the Request form editor.
 
-5. Click Create request type in the top-right corner:
-	• Name: Apex Bank Staff Onboarding
-	• Description: Request Active Directory account creation and RBAC access for new Apex Commercial Bank HQ employees.
-	• Issue type / Work type: Select Service Request with Approvals (if available) or Service Request.
-	• Portal group: Check Logins and accounts (or General), then click Create.
+<img width="1917" height="907" alt="image" src="https://github.com/user-attachments/assets/579f6d7a-9a4e-4bb3-9c6c-a722401644cb" />
 
-Step 3: Add Fields to the Request Form
+3. Drag Your 3 Fields onto the Form:
+	• Click the Type to search all fields box in the top-right sidebar and type Employee ID—it will now appear so you can drag it into the center form box.
+	• Repeat for Department and Job Title.
 
-1. Click on your newly created Apex Bank Staff Onboarding request type to open the Request form editor.
-2. Find your fields in the right-hand sidebar (under Fields) and drag them onto the form in this order:
-	• Summary — Click it and rename the Display name to Full Name (with a field help text like Enter First and Last Name, e.g., Toluwalase Adeyemi).
-	• Employee ID — Drag it onto the form and mark it Required.
-	• Department — Drag it onto the form and mark it Required.
-	• Job Title — Drag it onto the form and mark it Required.
-	• Approvers — Drag it onto the form so the HR submitter can pick the Line Manager who must approve the hire.
-3. Click Save changes at the bottom of the screen.
+<img width="1917" height="896" alt="image" src="https://github.com/user-attachments/assets/be0b52cf-9583-444b-8dc0-a87ed2b6a60b" />
 
-Step 4: Test Your Portal Form
+4. Mark Required & Save: Toggle Required on for each of those three fields and click the blue Save changes button at the bottom.
 
-Click Raise a request (or open your Help Center link from the left sidebar), select Apex Bank Staff Onboarding, and verify that all dropdowns show your exact CSV departments and job titles.
-Once your form is saved, would you like the step-by-step instructions to set up the Line Manager Approval workflow and the Jira Automation rule that generates your PowerShell command?
+<img width="906" height="422" alt="image" src="https://github.com/user-attachments/assets/a217373d-e3c4-4838-82fe-30484745e98b" />
+
+---
+
+### Preview & Capture My Portal Form 
+
+• Click View in Portal at the bottom of the screen to open my live intake form in a new tab and let's capture a screenshot:
+
+<img width="1917" height="908" alt="image" src="https://github.com/user-attachments/assets/92e2f530-aa71-44a6-ab45-9648b1c6fbb1" />
+
