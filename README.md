@@ -224,7 +224,46 @@ Now Let's return to the project to build the portal intake form.
 
 ---
 
-4. Click Create request type in the top-right corner:
+### Open Request Types in Your Space
+
+1. Click the blue Continue to space button in the bottom-right corner.
+
+<img width="1917" height="917" alt="image" src="https://github.com/user-attachments/assets/1ff314e5-6a92-4a59-9f56-9b0b0fa69fb5" />
+
+2. Hover mouse over Apex Bank IT Service Desk and click the ... (More actions) icon on the right side of that row.
+3. Select Space settings from the dropdown menu.
+<img width="1915" height="901" alt="image" src="https://github.com/user-attachments/assets/590ca8b6-d337-4e0b-a0da-d8b92043f671" />
+<img width="1905" height="911" alt="image" src="https://github.com/user-attachments/assets/e38e437d-779f-4cce-a884-001911696d8c" />
+
+4. In the left sidebar, click > Request management.
+5. Click Request types from the dropdown list.
+
+<img width="1902" height="910" alt="image" src="https://github.com/user-attachments/assets/be60fcf8-ac51-4ca0-b8c1-3cda97666d50" />
+
+6. Click Service requests (the indented item right underneath Request types).
+
+<img width="1917" height="912" alt="image" src="https://github.com/user-attachments/assets/4e993b2b-9d39-4abc-8fd4-3bccba121426" />
+
+7. On the main page that opens on the right and click the Create request type button in the top-right corner.
+
+---
+
+### Step 3: Create Apex Bank Staff Onboarding
+
+1. Click the blue Create request type button in the top-right corner.
+
+2. Fill in the details:
+	• Name: Apex Bank Staff Onboarding
+	• Description: Request Active Directory account creation and RBAC access for new Apex Commercial Bank HQ employees.
+	• Work type: Select Service Request with Approvals (if listed) or Service Request.
+	• Portal group: Check Logins and accounts (or General) and click Create.
+
+
+
+
+
+
+5. Click Create request type in the top-right corner:
 	• Name: Apex Bank Staff Onboarding
 	• Description: Request Active Directory account creation and RBAC access for new Apex Commercial Bank HQ employees.
 	• Issue type / Work type: Select Service Request with Approvals (if available) or Service Request.
