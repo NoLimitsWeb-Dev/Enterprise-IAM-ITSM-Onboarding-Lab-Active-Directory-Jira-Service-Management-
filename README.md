@@ -1,4 +1,4 @@
-# Apex Commercial Bank HQ — Enterprise IAM & ITSM Onboarding Lab (Active Directory + Jira Service Management)
+<img width="1917" height="907" alt="image" src="https://github.com/user-attachments/assets/4071b7a3-afd9-4081-8b4b-6e6a914862c6" /># Apex Commercial Bank HQ — Enterprise IAM & ITSM Onboarding Lab (Active Directory + Jira Service Management)
 
 An end-to-end Identity and Access Management (IAM) and IT Service Management (ITSM) home lab simulating **Apex Commercial Bank HQ (`BankHQ-DC`)** with **500 active employees (`BNK0001`–`BNK0500`)** [0.1.4]. This project integrates an existing **Windows Server 2022 Active Directory Domain Controller** on VirtualBox with **Jira Service Management (JSM)** to enforce role-based access control (RBAC), manager approval gates, and automated PowerShell user provisioning.
 
@@ -91,27 +91,157 @@ The directory houses 500 staff members (BNK0001–BNK0500) structured across 8 c
 
 ## Departmental Distribution & RBAC Mapping
 
-```
-
 |  Department (Department / OU)  |  Staff Count  |  Standard Job Title (Title)  |  RBAC Security Group  |  Permissions & GPO Baseline  |
 |  :---  |  :---  |  :---  |  :---  |  :---  |
-Corporate_Banking
-	63	Corporate Relationship Manager	GRP_Corporate_Banking	Corporate CRM & commercial lending portal access; VPN enabled
-Treasury_Markets
-	63	Treasury & FX Analyst	GRP_Treasury_Markets	FX trading & liquidity terminal access; strict session timeout
-Risk_Compliance
-	63	AML & Risk Compliance Officer	GRP_Risk_Compliance	Read-only AML monitoring & audit log access; compliance reporting
-IT_Cybersecurity
-	63	Core Banking & Security Engineer	GRP_IT_Cybersecurity	Delegated admin rights for Bank_Users OU & security tooling
-Finance_Accounting
-	62	Financial Control Specialist	GRP_Finance_Accounting	ERP & general ledger access; restricted financial file shares
-Operations_Settlement
-	62	Payment & SWIFT Settlement Officer	GRP_Operations_Settlement	SWIFT & interbank settlement portal; USB storage blocked via GPO
-Human_Resources
-	62	HR & Talent Partner	GRP_Human_Resources	HRIS access; authorized to submit JSM onboarding/offboarding tickets
-Retail_Banking
-	62	Retail Banking Officer	GRP_Retail_Banking	Core branch teller system; 3-minute idle screen lock via GPO
-Total Active Staff
-	500	8 Standardized Roles	8 RBAC Groups	Company: Apex Commercial Bank HQ
+|	Corporate_Banking	|	63	|	Corporate Relationship Manager	|	GRP_Corporate_Banking	|	Corporate CRM & commercial lending portal access; VPN enabled	|
+|	Treasury_Markets	|	63	|	Treasury & FX Analyst	|	GRP_Treasury_Markets	|	FX trading & liquidity terminal access; strict session timeout	|
+|	Risk_Compliance	|	63	|	AML & Risk Compliance Officer	|	GRP_Risk_Compliance	|	Read-only AML monitoring & audit log access; compliance reporting	|
+|	IT_Cybersecurity	|	63	|	Core Banking & Security Engineer	|	GRP_IT_Cybersecurity	|	Delegated admin rights for Bank_Users OU & security tooling	|
+|	Finance_Accounting	|	62	|	Financial Control Specialist	|	GRP_Finance_Accounting	|	ERP & general ledger access; restricted financial file shares	|
+|	Operations_Settlement	|	62	|	Payment & SWIFT Settlement Officer	|	GRP_Operations_Settlement	|	SWIFT & interbank settlement portal; USB storage blocked via GPO	|
+|	Human_Resources	|	62	|	HR & Talent Partner	|	GRP_Human_Resources	|	HRIS access; authorized to submit JSM onboarding/offboarding tickets	|
+|	Retail_Banking	|	62	|	Retail Banking Officer	|	GRP_Retail_Banking	|	Core branch teller system; 3-minute idle screen lock via GPO	|
+|	Total Active Staff	|	500	|	8 Standardized Roles	|	8 RBAC Groups	|	Company: Apex Commercial Bank HQ	|
 
-```
+---
+
+
+## Jira Service Management Configuration
+
+To configure the Apex Bank Staff Onboarding request type in Jira Service Management, create the custom fields first so they can be added as dropdowns to your portal form.
+
+### Step 1: Let's Create My Custom Fields
+
+We need three custom fields (Employee ID, Department, and Job Title) before building the form.
+
+1. Click the Settings gear icon in the top-right corner of Jira and select Issues (or Work items).
+
+<img width="1911" height="952" alt="image" src="https://github.com/user-attachments/assets/ca8ba826-9a8b-424a-ace2-7740ec93f28e" />
+
+2. In the left sidebar under Fields, click fields and then click Create new field in the top-right.
+
+<img width="1912" height="917" alt="image" src="https://github.com/user-attachments/assets/6814c98a-d629-48bb-b968-4ab0e2589adf" />
+
+3. Create the Employee ID field:
+	
+	• Select Short text (plain text only).
+	
+	• Name it Employee ID, click Create, and check the boxes to associate it with your IT Service Project screens, then click Update.
+
+<img width="455" height="842" alt="image" src="https://github.com/user-attachments/assets/a4b08792-253e-4f8d-bff9-c63868acbbd3" />
+<img width="1916" height="892" alt="image" src="https://github.com/user-attachments/assets/0ffd7a79-ad56-46c0-b8d5-80392e19b744" />
+
+---
+
+### Link Employee ID to Your Project
+
+1. Check the Scheme Box: On the right-hand panel under Add Employee ID to field scheme, check the Default Field Scheme box next to Jira Service Management Field Configuration Scheme for Space IT.
+
+2. Save Your Selection: Scroll down on that right-hand panel click Add button (if no blue button appears, checking the box applies it immediately—then click the X next to Add Employee ID to field scheme to close the panel).
+
+<img width="1917" height="900" alt="image" src="https://github.com/user-attachments/assets/b0b72d00-c80a-410e-8959-3830c2c6de99" />
+<img width="1916" height="911" alt="image" src="https://github.com/user-attachments/assets/e5d9b57e-86b5-421c-8ee1-b5665f5a2574" />
+
+---
+
+### Create the Department Dropdown Field:
+	
+• Click the blue Create new field button at the top right.
+
+• Choose Select List (single choice), name it Department:
+
+* Click + Add option. An input text box will appear right below Options.
+
+* Type the first department (Corporate_Banking) and press Enter to open the next box.
+
+* Let's Repeat for all remaining 7 departments using these exact names so they match the Active Directory OUs and PowerShell script:
+	
+	• Treasury_Markets
+	• Risk_Compliance
+	• IT_Cybersecurity
+	• Finance_Accounting
+	• Operations_Settlement
+	• Human_Resources
+	• Retail_Banking
+
+<img width="1917" height="906" alt="image" src="https://github.com/user-attachments/assets/ad6cbed1-4c51-4fc2-abaa-223339e3a088" />
+
+* Click Create: Once all 8 options are listed, let's click the Create button in the bottom-right corner and link it to your field scheme just like I did for Employee ID.
+
+<img width="1916" height="911" alt="image" src="https://github.com/user-attachments/assets/239a319f-b46e-442c-815a-eb7a3eb51e5f" />
+
+---
+
+### Create the Job Title dropdown field:
+
+• Click Create custom field, select Select List (single choice), and click Next.
+
+• Name it Job Title and add these exact 8 options one by one:
+
+	• Corporate Relationship Manager
+	• Treasury & FX Analyst
+	• AML & Risk Compliance Officer
+	• Core Banking & Security Engineer
+	• Financial Control Specialist
+	• Payment & SWIFT Settlement Officer
+	• HR & Talent Partner
+	• Retail Banking Officer
+
+<img width="1916" height="902" alt="image" src="https://github.com/user-attachments/assets/7104de90-bee4-4198-a229-1a9c880585fa" />
+
+• Click Create, associate it with your IT Service Project screens, and click Update.
+
+<img width="1916" height="906" alt="image" src="https://github.com/user-attachments/assets/8780992e-84bf-48a1-861f-e6f76a8aa76d" />
+
+---
+
+### Step 2: Create the Custom Request Type
+
+Now Let's return to the project to build the portal intake form.
+
+1. Go back to your IT Service Project and click Project settings at the bottom of the left sidebar.
+
+<img width="1917" height="916" alt="Screenshot 2026-12-07 181527" src="https://github.com/user-attachments/assets/772d8f98-1b87-4399-b4e0-3d4a125d47a2" />
+
+* Look at the open dropdown menu on the left side of your screen right under Switch settings (System, Jira apps, Spaces, Work items).
+* Click Spaces (the third item in that menu, right above Work items).
+* Click on IT Service... from the list of spaces that appears.
+<img width="1917" height="907" alt="image" src="https://github.com/user-attachments/assets/c2ab2254-9024-4134-85ca-4716beb41211" />
+
+2. Name Your Space:
+	• Name: Apex Bank IT Service Desk
+	• Key: ABISD
+	• Team type: Click the dropdown and select Information technology (or  IT support/ Operations—whichever IT option appears in that list). This configures default IT 		service desk queues and request categories.
+	• Channel access: Leave this set to Open so you can easily test submitting onboarding requests from the customer Help Center portal without permission blocks.
+<img width="1902" height="891" alt="image" src="https://github.com/user-attachments/assets/f6df52c8-4bc6-4e5b-8967-4a5bb3661535" />
+<img width="1912" height="490" alt="image" src="https://github.com/user-attachments/assets/d09f8a46-d7fb-4a09-8292-317a1ffeaba0" />
+
+	• Click Create space (or Next > Create).
+
+<img width="1917" height="907" alt="image" src="https://github.com/user-attachments/assets/0b61ca79-62e1-4715-8b9b-0e5d85da406e" />
+
+---
+
+
+
+4. Click Create request type in the top-right corner:
+	• Name: Apex Bank Staff Onboarding
+	• Description: Request Active Directory account creation and RBAC access for new Apex Commercial Bank HQ employees.
+	• Issue type / Work type: Select Service Request with Approvals (if available) or Service Request.
+	• Portal group: Check Logins and accounts (or General), then click Create.
+
+Step 3: Add Fields to the Request Form
+
+1. Click on your newly created Apex Bank Staff Onboarding request type to open the Request form editor.
+2. Find your fields in the right-hand sidebar (under Fields) and drag them onto the form in this order:
+	• Summary — Click it and rename the Display name to Full Name (with a field help text like Enter First and Last Name, e.g., Toluwalase Adeyemi).
+	• Employee ID — Drag it onto the form and mark it Required.
+	• Department — Drag it onto the form and mark it Required.
+	• Job Title — Drag it onto the form and mark it Required.
+	• Approvers — Drag it onto the form so the HR submitter can pick the Line Manager who must approve the hire.
+3. Click Save changes at the bottom of the screen.
+
+Step 4: Test Your Portal Form
+
+Click Raise a request (or open your Help Center link from the left sidebar), select Apex Bank Staff Onboarding, and verify that all dropdowns show your exact CSV departments and job titles.
+Once your form is saved, would you like the step-by-step instructions to set up the Line Manager Approval workflow and the Jira Automation rule that generates your PowerShell command?
