@@ -326,3 +326,72 @@ Once the editor opens, drag these fields from the right-hand sidebar onto your f
 
 <img width="1917" height="908" alt="image" src="https://github.com/user-attachments/assets/92e2f530-aa71-44a6-ab45-9648b1c6fbb1" />
 
+---
+
+### Let's Build Jira Automation Rule (Connecting to BankHQ-DC)
+
+* Click Automation, then click Create rule in the top-right corner:
+
+<img width="1903" height="917" alt="image" src="https://github.com/user-attachments/assets/87055474-d94e-463f-a12e-3088d7d2f6c7" />
+
+* Click the blue Create flow button and select Create from scratch (or Create rule).
+
+### Step 1: Set the Trigger
+
+<img width="1907" height="887" alt="image" src="https://github.com/user-attachments/assets/9bcf528c-beed-4eaa-a492-79bfd835b399" />
+
+1. In the Select a trigger search box, type Approval completed and click it.
+
+<img width="1910" height="910" alt="image" src="https://github.com/user-attachments/assets/6b313039-c5e1-4d2b-9328-8d31f65ca77f" />
+
+2. Under Approval outcome, select Approved and click Next (or Save).
+
+### Step 2: Add Your Condition (Approved Onboarding Only)
+
+1. Click Condition
+
+<img width="1892" height="887" alt="image" src="https://github.com/user-attachments/assets/c7ec9590-d6c5-41fa-97f3-5d847d4ee108" />
+
+2. Select Work item fields condition (or Issue fields condition).
+
+3. Add two quick checks (or start with Request Type):
+	• Field: Request Type | Condition: equals | Value: Apex Bank Staff Onboarding
+
+<img width="1906" height="905" alt="image" src="https://github.com/user-attachments/assets/ea163aec-777f-4c71-942b-c410c9b4398e" />
+
+4. Click Next (or Save).
+
+
+### Step 3: Add Action 1 — Move Ticket to In Progress
+
+1. Click the + icon underneath the If request type equals block in the center canvas and select Action on the right panel.
+
+2. Search for and select Transition work item (or Transition issue).
+
+3. Set Destination status to In Progress (this signals your BankHQ-DC PowerShell sync script that the hire is approved and ready to provision), then click Next.
+
+<img width="1887" height="893" alt="image" src="https://github.com/user-attachments/assets/56a2a553-ff9e-48d2-841a-79307410a977" />
+
+### Step 4: Add Action 2 — Create Your 3 Provisioning Subtasks
+
+1. Click the + icon underneath Transition the work item to In Progress and click Action in the right panel.
+
+2. Search for Create sub-tasks:
+	
+	• Using Create sub-tasks: Enter all 3 subtask titles inside that single block and click Next:
+		1. Create Active Directory Account & Assign RBAC Security Group
+		2. Configure Core Banking Application & Enforce MFA
+		3. Verify Domain Logon on Win10-Client
+
+<img width="1912" height="896" alt="image" src="https://github.com/user-attachments/assets/8520be94-dbca-436b-b993-e9ef0e6b3dc6" />
+
+### Step 5: Name & Save Your Flow
+
+1. Click Untitled flow at the top left of the canvas and rename it to Apex Bank Onboarding - Ready for AD Sync.
+
+<img width="1915" height="897" alt="image" src="https://github.com/user-attachments/assets/6450ef57-f0f8-4b41-9b93-4f98b457a101" />
+
+2. Click the blue Save and enable button in the top-right corner.
+
+<img width="1901" height="907" alt="image" src="https://github.com/user-attachments/assets/de37e904-7b46-4fc5-a2ae-6edf122f03fb" />
+
