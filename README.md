@@ -435,7 +435,8 @@ Switch back to your Jira tab and collect these last two items in Notepad:
 <img width="1917" height="922" alt="Screenshot 2026-12-08 125300" src="https://github.com/user-attachments/assets/266274bf-86b3-430a-8585-20e9865ba424" />
 
 • Click Contexts and default values (the 5th option down in that open dropdown menu, right above View translations) to see the customfield_100XX ID in your browser's address bar
-	
+
+<img width="1885" height="967" alt="image" src="https://github.com/user-attachments/assets/88cbc2a1-2717-4a07-bcbe-1a53a6735f36" />
 
 3. Get the Next Two IDs from the Left Sidebar
 
@@ -447,4 +448,90 @@ Switch back to your Jira tab and collect these last two items in Notepad:
 3. Click Fields in the left sidebar once more, find Job Title, click ... > Contexts and default values, and look at the number after customFieldId= in your browser's address bar.
 
 <img width="1912" height="943" alt="image" src="https://github.com/user-attachments/assets/433493c0-c17a-48ae-8450-6dc48df3a364" />
+
+---
+
+## Turn on VM
+
+1. Let's Resume BankHQ-DC VM in VirtualBox.
+
+##  Hybrid Network Configuration & Live Connection Verification
+
+Originally, `BankHQ-DC` operated strictly on an isolated VirtualBox **Internal Network (`192.168.1.10`)** for Active Directory Domain Services. When we first launched the PowerShell integration script, it threw a DNS resolution error (`The remote name could not be resolved: 'nolimitswebsoc.atlassian.net'`) because the Domain Controller had no outbound path to Atlassian Cloud.
+
+### Step 1: Dual-NIC VirtualBox Network Setup
+To connect `BankHQ-DC` to Jira Cloud without breaking internal domain routing or exposing inbound ports:
+1. Opened **Devices > Network > Network Settings...** on the running `BankHQ-DC` VM.
+2. Kept **Adapter 1 (`Ethernet` — `192.168.1.10`)** on **Internal Network** for Active Directory and `Win10-Client` domain traffic.
+3. Enabled **Adapter 2 (`Ethernet 2`)** and attached it to **NAT**, assigning an outbound interface IP of **`10.0.3.15`**.
+
+<img width="977" height="647" alt="image" src="https://github.com/user-attachments/assets/8a4adaba-5e17-4102-9aa6-74b8d1c10079" />
+
+### Step 2: DNS Forwarding & HTTPS Connectivity Validation
+Because `BankHQ-DC` acts as its own internal DNS server, we added an external DNS forwarder and verified outbound TLS/HTTPS (TCP port 443) connectivity to Jira Cloud:
+
+```
+# 1. Verify Dual-NIC IP assignment (Internal AD + External NAT)
+Get-NetIPAddress -AddressFamily IPv4 | Select-Object InterfaceAlias, IPAddress
+
+# 2. Forward external DNS lookups to Google Public DNS
+Add-DnsServerForwarder -IPAddress "8.8.8.8"
+
+# 3. Validate HTTPS connectivity to Atlassian Cloud
+Test-NetConnection -ComputerName "nolimitswebsoc.atlassian.net" -Port 443
+```
+
+<img width="978" height="512" alt="Screenshot 2026-12-08 142312" src="https://github.com/user-attachments/assets/e3d6d931-54e9-4d7d-adc0-7bf5a393e18a" />
+
+### Verification Output:
+
+• InterfaceAlias : Ethernet 2 (10.0.3.15)
+• RemoteAddress  : 13.227.180.4 | RemotePort : 443
+• TcpTestSucceeded : True
+
+
+Step 3: Launching the Live Jira-to-AD Sync Agent
+
+With outbound HTTPS verified, we bypassed the process-level PowerShell execution policy and launched C:\Scripts\Start-JiraADSync.ps1:
+
+```
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+C:\Scripts\Start-JiraADSync.ps1
+```
+
+<img width="1203" height="650" alt="Screenshot 2026-12-08 143207" src="https://github.com/user-attachments/assets/d00664a0-2718-4393-9d57-564974944306" />
+
+---
+
+## End-to-End Automated Onboarding Test (BNK0501)
+
+
+Step 1: Submit a New Hire in Your Jira Portal
+
+1. Open your Jira Help Center portal (https://atlassian.net).
+2. Click Apex Bank IT Service Desk > Logins and Accounts > Apex Bank Staff Onboarding.
+3. Enter your first new hire after BNK0500:
+	• Approvers: Select yourself (Joseph Atoyebi)
+	• Full Name: Toluwalase Adeyemi
+	• Employee ID: BNK0501
+	• Department: IT_Cybersecurity
+	• Job Title: Core Banking & Security Engineer
+
+<img width="1913" height="897" alt="image" src="https://github.com/user-attachments/assets/c4d79577-5527-4f26-8941-35462b2d0dbb" />
+
+4. Click Send (or Create).
+
+Step 2: Approve the Request (ABISD-1)
+
+1. Switch to your Jira Service Management agent view (https://atlassian.net) and open the new ticket (ABISD-1).
+2. Click Approve on the ticket.
+3. Your Jira Automation flow will immediately create your 3 IT provisioning subtasks and move the ticket status to In Progress.
+
+Step 3: Watch BankHQ-DC Provision the User Automatically
+
+1. Switch back to your BankHQ-DC VirtualBox window within 15 seconds.
+2. Watch the PowerShell console print:
+	• [APPROVED TICKET DETECTED] ABISD-1 | Toluwalase Adeyemi (BNK0501)
+	• [AD PROVISIONED] toluwalase.adeyemi created in OU=IT_Cybersecurity...
+	• [JIRA UPDATED] Audit comment & 'AD_Provisioned' label posted to ABISD-1
 
