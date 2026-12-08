@@ -411,7 +411,40 @@ Once the editor opens, drag these fields from the right-hand sidebar onto your f
 	
 <img width="736" height="492" alt="image" src="https://github.com/user-attachments/assets/90405eaf-b4d6-42f0-928e-0e7e10e0d18a" />
 
+• Click Create, then click Copy immediately and paste it into Notepad next to your Jira URL.
+
 <img width="747" height="322" alt="image" src="https://github.com/user-attachments/assets/5c2bed57-e53e-48b5-a548-d49350d7a36b" />
 
-• Click Create, then click Copy immediately and paste it into Notepad next to your Jira URL.
 * Click the blue Done button on this Jira pop-up.
+
+<img width="1917" height="768" alt="image" src="https://github.com/user-attachments/assets/3e1bdd1d-4685-40c8-91f0-1775a5cfa2f1" />
+
+---
+
+### Part 2: Copy Your Jira Site URL & Find Your 3 Custom Field IDs
+
+Switch back to your Jira tab and collect these last two items in Notepad:
+
+1. Let's Copy Jira Site URL:
+	• At the top of the browser's address bar at the top and copy just the base domain (everything up to .net, for example: https://atlassian.net). Paste it into Notepad.
+
+2. Get Your 3 Custom Field IDs:
+	
+• Click the Settings gear icon in the top-right corner of Jira > Work items > fields on the left sidebar.
+
+<img width="1917" height="922" alt="Screenshot 2026-12-08 125300" src="https://github.com/user-attachments/assets/266274bf-86b3-430a-8585-20e9865ba424" />
+
+• Click Contexts and default values (the 5th option down in that open dropdown menu, right above View translations) to see the customfield_100XX ID in your browser's address bar
+	
+
+3. Get the Next Two IDs from the Left Sidebar
+
+1. Click Fields in the left sidebar (under the Fields heading, right above Field schemes).
+2. Find Department, click ... > Contexts and default values, and look at the number after customFieldId= in your browser's address bar at the top.
+
+<img width="1885" height="941" alt="image" src="https://github.com/user-attachments/assets/7a0ebdbc-7683-4248-8b4c-5e4315e97ec3" />
+
+3. Click Fields in the left sidebar once more, find Job Title, click ... > Contexts and default values, and look at the number after customFieldId= in your browser's address bar.
+
+<img width="1912" height="943" alt="image" src="https://github.com/user-attachments/assets/433493c0-c17a-48ae-8450-6dc48df3a364" />
+
