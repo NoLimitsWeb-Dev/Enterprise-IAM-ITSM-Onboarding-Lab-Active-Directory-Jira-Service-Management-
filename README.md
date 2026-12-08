@@ -395,3 +395,23 @@ Once the editor opens, drag these fields from the right-hand sidebar onto your f
 
 <img width="1901" height="907" alt="image" src="https://github.com/user-attachments/assets/de37e904-7b46-4fc5-a2ae-6edf122f03fb" />
 
+---
+
+### Part 1: Generate Your Jira API Token (1 Minute)
+
+1. Open Security Settings: Click your profile initials circle (JA) in the very top-right corner of Jira and click Account Settings (or open atlassian.com).
+
+2. Go to Security: Click the Security tab at the top, scroll down to API tokens, and click Create and manage API tokens.
+
+3. Create the Token:
+<img width="1917" height="748" alt="image" src="https://github.com/user-attachments/assets/9052bba6-02a5-4043-a11b-33d300181833" />
+
+	• Click Create API token.
+	• Enter BankHQ-DC-Agent as the name (and set an expiration date if prompted).
+	
+<img width="736" height="492" alt="image" src="https://github.com/user-attachments/assets/90405eaf-b4d6-42f0-928e-0e7e10e0d18a" />
+
+<img width="747" height="322" alt="image" src="https://github.com/user-attachments/assets/5c2bed57-e53e-48b5-a548-d49350d7a36b" />
+
+• Click Create, then click Copy immediately and paste it into Notepad next to your Jira URL.
+* Click the blue Done button on this Jira pop-up.
