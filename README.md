@@ -273,7 +273,7 @@ Now Let's return to the project to build the portal intake form.
 
 Once the editor opens, drag these fields from the right-hand sidebar onto your form:
 
-1. Click on Summary in the center form box, change its Display name to Full Name, and add a brief help description like Enter First and Last Name (e.g., Toluwalase Adeyemi).
+1. Click on Summary in the center form box, change its Display name to Full Name.
 
 2. Click and drag Approvers into the center box underneath Summary.
 
@@ -311,7 +311,9 @@ Once the editor opens, drag these fields from the right-hand sidebar onto your f
 <img width="1917" height="907" alt="image" src="https://github.com/user-attachments/assets/579f6d7a-9a4e-4bb3-9c6c-a722401644cb" />
 
 3. Drag Your 3 Fields onto the Form:
+	
 	• Click the Type to search all fields box in the top-right sidebar and type Employee ID—it will now appear so you can drag it into the center form box.
+	
 	• Repeat for Department and Job Title.
 
 <img width="1917" height="896" alt="image" src="https://github.com/user-attachments/assets/be0b52cf-9583-444b-8dc0-a87ed2b6a60b" />
