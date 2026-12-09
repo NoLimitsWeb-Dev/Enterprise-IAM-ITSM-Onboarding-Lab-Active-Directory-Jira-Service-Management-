@@ -179,19 +179,19 @@ We need three custom fields (Employee ID, Department, and Job Title) before buil
 • Click Create custom field, select Select List (single choice), and click Next.
 
 • Name it Job Title and add these exact 8 options one by one:
-
-• Corporate Relationship Manager
-• Treasury & FX Analyst
-• AML & Risk Compliance Officer
-• Core Banking & Security Engineer
-• Financial Control Specialist
-• Payment & SWIFT Settlement Officer
-• HR & Talent Partner
-• Retail Banking Officer
+	
+	• Corporate Relationship Manager
+	• Treasury & FX Analyst
+	• AML & Risk Compliance Officer
+	• Core Banking & Security Engineer
+	• Financial Control Specialist
+	• Payment & SWIFT Settlement Officer
+	• HR & Talent Partner
+	• Retail Banking Officer
 
 <img width="1916" height="902" alt="image" src="https://github.com/user-attachments/assets/7104de90-bee4-4198-a229-1a9c880585fa" />
 
-• Click Create, associate it with your IT Service Project screens, and click Update.
+• Click Create, associate it with your IT Service Project screens, and click add fields to scheme.
 
 <img width="1916" height="906" alt="image" src="https://github.com/user-attachments/assets/8780992e-84bf-48a1-861f-e6f76a8aa76d" />
 
@@ -206,7 +206,7 @@ Now Let's return to the project to build the portal intake form.
 <img width="1917" height="916" alt="Screenshot 2026-12-07 181527" src="https://github.com/user-attachments/assets/772d8f98-1b87-4399-b4e0-3d4a125d47a2" />
 
 * Look at the open dropdown menu on the left side of your screen right under Switch settings (System, Jira apps, Spaces, Work items).
-* Click Spaces (the third item in that menu, right above Work items).
+* Click Work items.
 * Click on IT Service... from the list of spaces that appears.
 <img width="1917" height="907" alt="image" src="https://github.com/user-attachments/assets/c2ab2254-9024-4134-85ca-4716beb41211" />
 
@@ -218,9 +218,11 @@ Now Let's return to the project to build the portal intake form.
 <img width="1902" height="891" alt="image" src="https://github.com/user-attachments/assets/f6df52c8-4bc6-4e5b-8967-4a5bb3661535" />
 <img width="1912" height="490" alt="image" src="https://github.com/user-attachments/assets/d09f8a46-d7fb-4a09-8292-317a1ffeaba0" />
 
-	• Click Create space (or Next > Create).
+	• Click Create space.
 
 <img width="1917" height="907" alt="image" src="https://github.com/user-attachments/assets/0b61ca79-62e1-4715-8b9b-0e5d85da406e" />
+
+• Click Continue to space.
 
 ---
 
