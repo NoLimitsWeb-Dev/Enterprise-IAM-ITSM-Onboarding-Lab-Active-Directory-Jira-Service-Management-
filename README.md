@@ -359,6 +359,7 @@ Once the editor opens, drag these fields from the right-hand sidebar onto your f
 2. Select Work item fields condition (or Issue fields condition).
 
 3. Add two quick checks (or start with Request Type):
+	
 	• Field: Request Type | Condition: equals | Value: Apex Bank Staff Onboarding
 
 <img width="1906" height="905" alt="image" src="https://github.com/user-attachments/assets/ea163aec-777f-4c71-942b-c410c9b4398e" />
@@ -382,10 +383,13 @@ Once the editor opens, drag these fields from the right-hand sidebar onto your f
 
 2. Search for Create sub-tasks:
 	
-	• Using Create sub-tasks: Enter all 3 subtask titles inside that single block and click Next:
-		1. Create Active Directory Account & Assign RBAC Security Group
-		2. Configure Core Banking Application & Enforce MFA
-		3. Verify Domain Logon on Win10-Client
+• Using Create sub-tasks: Enter all 3 subtask titles inside that single block and click Next:
+
+   1. Create Active Directory Account & Assign RBAC Security Group
+   
+   2. Configure Core Banking Application & Enforce MFA
+   
+   3. Verify Domain Logon on Win10-Client
 
 <img width="1912" height="896" alt="image" src="https://github.com/user-attachments/assets/8520be94-dbca-436b-b993-e9ef0e6b3dc6" />
 
@@ -401,7 +405,7 @@ Once the editor opens, drag these fields from the right-hand sidebar onto your f
 
 ---
 
-### Part 1: Generate Your Jira API Token (1 Minute)
+### Part 1: Generate Your Jira API Token
 
 1. Open Security Settings: Click your profile initials circle (JA) in the very top-right corner of Jira and click Account Settings (or open atlassian.com).
 
@@ -507,10 +511,174 @@ C:\Scripts\Start-JiraADSync.ps1
 
 ---
 
+## PowerShell Provisioning Script (`scripts/Start-JiraADSync.ps1`)
+
+1. Resume your BankHQ-DC VM in VirtualBox.
+
+2. Open PowerShell ISE (or Notepad) as Administrator on BankHQ-DC, paste this script, and save it as C:\Scripts\Start-JiraADSync.ps1:
+
+<img width="1277" height="816" alt="Screenshot 2026-12-08 161027" src="https://github.com/user-attachments/assets/9f59b4f8-2a9b-4096-bb8f-1fb826fe59fe" />
+
+### Complete Script (`Start-JiraADSync.ps1`)
+
+```
+<#
+.SYNOPSIS
+    Live Integration Agent connecting Jira Service Management Cloud
+    to BankHQ-DC Active Directory (Apex Commercial Bank HQ).
+.DESCRIPTION
+    Polls Jira Service Management every 15 seconds for approved 'Apex Bank Staff Onboarding'
+    tickets in 'In Progress' status, provisions the employee in Active Directory with
+    standardized attributes and RBAC group membership, and posts an audit comment back to Jira.
+#>
+
+Import-Module ActiveDirectory
+
+# --- CONFIGURATION ---
+$JiraBaseUrl  = "https://atlassian.net"
+$JiraEmail    = "nolimitsweb.soc@yahoo.com"
+$JiraApiToken = "**************************************************************************************".Trim()
+$ProjectKey   = "ABISD"
+# ---------------------
+
+# Enforce TLS 1.2 for Atlassian Cloud HTTPS connections
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+
+$AuthBytes  = [System.Text.Encoding]::ASCII.GetBytes("${JiraEmail}:${JiraApiToken}")
+$AuthHeader = @{
+    "Authorization" = "Basic " + [Convert]::ToBase64String($AuthBytes)
+    "Content-Type"  = "application/json"
+}
+
+Write-Host "Connecting to Jira Cloud ($JiraBaseUrl) and discovering custom field IDs..." -ForegroundColor Cyan
+
+# Auto-discover custom field IDs by display name
+$AllFields       = Invoke-RestMethod -Uri "$JiraBaseUrl/rest/api/3/field" -Headers $AuthHeader -Method Get
+$FieldEmployeeID = ($AllFields | Where-Object { $_.name -eq "Employee ID" }).id
+$FieldDepartment = ($AllFields | Where-Object { $_.name -eq "Department" }).id
+$FieldJobTitle   = ($AllFields | Where-Object { $_.name -eq "Job Title" }).id
+
+Write-Host "[VERIFIED FIELDS] Employee ID: $FieldEmployeeID | Department: $FieldDepartment | Job Title: $FieldJobTitle" -ForegroundColor Green
+
+# Ensure all 8 Departmental RBAC Security Groups exist in BankHQ-DC
+$Depts = @(
+    "Corporate_Banking",
+    "Treasury_Markets",
+    "Risk_Compliance",
+    "IT_Cybersecurity",
+    "Finance_Accounting",
+    "Operations_Settlement",
+    "Human_Resources",
+    "Retail_Banking"
+)
+
+foreach ($D in $Depts) {
+    if (-not (Get-ADGroup -Filter "Name -eq 'GRP_$D'")) {
+        New-ADGroup -Name "GRP_$D" -GroupScope Global -GroupCategory Security
+        Write-Host "[AD SETUP] Created RBAC Security Group: GRP_$D" -ForegroundColor Cyan
+    }
+}
+
+# Fetch all In Progress tickets in ABISD and filter labels locally in PowerShell
+$Jql = [uri]::EscapeDataString("project = $ProjectKey AND status = 'In Progress'")
+$SearchUri = "$JiraBaseUrl/rest/api/3/search/jql?jql=$Jql&fields=summary,labels,$FieldEmployeeID,$FieldDepartment,$FieldJobTitle"
+
+Write-Host "`n=== Apex Commercial Bank HQ: Live Jira-to-AD Sync Agent Running (Polling every 15s) ===" -ForegroundColor Cyan
+
+while (\$true) {
+    try {
+        \$Result = Invoke-RestMethod -Uri SearchUri -Headers AuthHeader -Method Get
+
+        foreach (Issue in Result.issues) {
+            # Skip if already provisioned or if Employee ID is blank (e.g., subtasks)
+            if (\$Issue.fields.labels -contains "AD_Provisioned") { continue }
+            if (-not Issue.fields.FieldEmployeeID) { continue }
+
+            TicketKey = Issue.key
+            FullName = Issue.fields.summary.Trim()
+            EmployeeID = Issue.fields.\(FieldEmployeeID.Trim()\)Department = Issue.fields.FieldDepartment.value
+            \$JobTitle   = Issue.fields.FieldJobTitle.value
+
+            Write-Host "`n[APPROVED TICKET DETECTED] $TicketKey | $FullName ($EmployeeID) | Dept: $Department" -ForegroundColor Yellow
+
+            # 1. Build Username & Resolve Target Departmental OU
+            $NameParts      = $FullName -split "\s+"
+            $FirstName      = $NameParts[0]
+            $LastName       = $NameParts[-1]
+            $SamAccountName = ("$FirstName.$LastName").ToLower()
+            $Domain         = (Get-ADDomain).DNSRoot
+            $TargetOU       = (Get-ADOrganizationalUnit -Filter "Name -eq '$Department'").DistinguishedName
+            $SecurityGroup  = "GRP_$Department"
+            $TempPassword   = ConvertTo-SecureString "ApexBank2026!" -AsPlainText -Force
+
+            # 2. Provision Active Directory Account on BankHQ-DC
+            New-ADUser `
+                -Name \$FullName `
+                -GivenName $FirstName `
+                -Surname \$LastName `
+                -SamAccountName $SamAccountName `
+                -UserPrincipalName "\(SamAccountName@\)Domain" `
+                -EmployeeID $EmployeeID `
+                -Department \$Department `
+                -Title $JobTitle `
+                -Company "Apex Commercial Bank HQ" `
+                -Path $TargetOU `
+                -AccountPassword \$TempPassword `
+                -ChangePasswordAtLogon $true `
+                -Enabled \$true
+
+            Add-ADGroupMember -Identity SecurityGroup -Members SamAccountName
+            Write-Host "[AD PROVISIONED] \$SamAccountName created in \(TargetOU & added to\)SecurityGroup" -ForegroundColor Green
+
+            # 3. Post Audit Confirmation Comment Back to Jira Ticket
+            \$CommentText = "Active Directory Provisioning Complete on BankHQ-DC:`n- Username: $SamAccountName@$Domain`n- Employee ID: \$EmployeeID`n- Target OU: $TargetOU`n- RBAC Security Group: \$SecurityGroup"
+            \$CommentPayload = @{
+                body = @{
+                    type    = "doc"
+                    version = 1
+                    content = @(
+                        @{
+                            type    = "paragraph"
+                            content = @( @{ type = "text"; text = \$CommentText } )
+                        }
+                    )
+                }
+            } | ConvertTo-Json -Depth 6
+
+            Invoke-RestMethod -Uri "JiraBaseUrl/rest/api/3/issue/TicketKey/comment" -Headers AuthHeader -Method Post -Body CommentPayload | Out-Null
+
+            # 4. Tag Ticket as Provisioned so it never runs twice
+            \$LabelPayload = @{ update = @{ labels = @( @{ add = "AD_Provisioned" } ) } } | ConvertTo-Json -Depth 4
+            Invoke-RestMethod -Uri "JiraBaseUrl/rest/api/3/issue/TicketKey" -Headers AuthHeader -Method Put -Body LabelPayload | Out-Null
+
+            Write-Host "[JIRA UPDATED] Audit comment & 'AD_Provisioned' label posted to \$TicketKey" -ForegroundColor Cyan
+        }
+    } catch {
+        Write-Warning "Sync check warning: \$_"
+    }
+
+    Start-Sleep -Seconds 15
+}
+```
+
+### How to Test Your Live Integration End-to-End
+
+1. Start the Script on BankHQ-DC: Run C:\Scripts\Start-JiraADSync.ps1 in PowerShell (as Administrator) and verify it prints [VERIFIED FIELDS] Employee ID: customfield_10058....
+
+2. Submit a Test Hire in Jira: Open your Help Center portal, submit Apex Bank Staff Onboarding for Toluwalase Adeyemi (BNK0501, IT_Cybersecurity, Core Banking & Security Engineer), and choose yourself (Joseph Atoyebi) as Approver.
+
+<img width="1277" height="816" alt="Screenshot 2026-12-08 161027" src="https://github.com/user-attachments/assets/9f59b4f8-2a9b-4096-bb8f-1fb826fe59fe" />
+
+3. Approve & Watch It Sync: Open the ticket in Jira, click Approve, and within 15 seconds watch your BankHQ-DC PowerShell window create toluwalase.adeyemi in Active Directory and post the green checkmark audit comment back onto the ticket!
+
+<img width="1900" height="898" alt="Screenshot 2026-12-08 161205" src="https://github.com/user-attachments/assets/71ca7c58-ba50-4350-a0ce-5e1a5d6cb276" />
+
+---
+
 ## End-to-End Automated Onboarding Test (BNK0501)
 
 
-Step 1: Submit a New Hire in Your Jira Portal
+### Step 1: Submit a New Hire in Your Jira Portal
 
 1. Open your Jira Help Center portal (https://atlassian.net).
 2. Click Apex Bank IT Service Desk > Logins and Accounts > Apex Bank Staff Onboarding.
@@ -525,13 +693,13 @@ Step 1: Submit a New Hire in Your Jira Portal
 
 4. Click Send (or Create).
 
-Step 2: Approve the Request (ABISD-1)
+### Step 2: Approve the Request (ABISD-1)
 
 1. Switch to your Jira Service Management agent view (https://atlassian.net) and open the new ticket (ABISD-1).
 2. Click Approve on the ticket.
 3. Your Jira Automation flow will immediately create your 3 IT provisioning subtasks and move the ticket status to In Progress.
 
-Step 3: Watch BankHQ-DC Provision the User Automatically
+### Step 3: Watch BankHQ-DC Provision the User Automatically
 
 1. Switch back to your BankHQ-DC VirtualBox window within 15 seconds.
 2. Watch the PowerShell console print:
@@ -539,3 +707,68 @@ Step 3: Watch BankHQ-DC Provision the User Automatically
 	• [AD PROVISIONED] toluwalase.adeyemi created in OU=IT_Cybersecurity...
 	• [JIRA UPDATED] Audit comment & 'AD_Provisioned' label posted to ABISD-1
 
+---
+
+## Submit and approve Chinedu Okafor (BNK0502)
+
+### Step 1: Submit a Second Test Hire (BNK0502) in Your Jira Portal
+
+1. Open your Jira Help Center portal (https://atlassian.net).
+
+2. Click Apex Bank IT Service Desk > Logins and Accounts > Apex Bank Staff Onboarding.
+
+3. Pick a different department and role to test multi-OU routing (for example, Treasury & Markets):
+	
+	• Approvers: Select yourself (Joseph Atoyebi)
+	• Full Name: Chinedu Okafor
+	• Employee ID: BNK0502
+	• Department: Treasury_Markets
+	• Job Title: Treasury & FX Analyst
+
+<img width="1893" height="896" alt="Screenshot 2026-12-08 162437" src="https://github.com/user-attachments/assets/b32237a7-c75a-48e4-8b50-c823562feeba" />
+
+4. Click Send (or Create).
+
+### Step 2: Approve Ticket ABISD-2
+
+1. Click View work item (or open ABISD-2 in your Jira agent view).
+
+2. Click the green Approve button—this time it will appear immediately!
+
+3. Your Jira Automation flow will instantly transition ABISD-2 to In Progress and create the 3 IT provisioning subtasks.
+
+### Step 3: Watch BankHQ-DC Provision BNK0502 Automatically
+
+1. Switch to your BankHQ-DC PowerShell window (or wait 15 seconds while viewing ABISD-2).
+
+2. Start-JiraADSync.ps1 will automatically detect ABISD-2, create chinedu.okafor inside OU=Treasury_Markets,OU=BankHQ_Staff,DC=corp,DC=local, assign GRP_Treasury_Markets, and post the audit confirmation comment back onto ABISD-2!
+
+<img width="1282" height="816" alt="Screenshot 2026-12-08 162623" src="https://github.com/user-attachments/assets/e7a27f52-95b1-4f42-a428-e462ac49ba8b" />
+
+---
+
+## Key Takeaways & Skills Demonstrated
+
+### Key Takeaways
+
+* **Zero-Touch Identity Provisioning:** Replaced manual IT account creation with an automated pipeline that turns an approved Jira Service Management ticket into a live Active Directory account within 15 seconds.
+
+* **Zero-Trust Hybrid Connectivity:** Connected Atlassian Cloud (`nolimitswebsoc.atlassian.net`) to an on-premises Domain Controller (`BankHQ-DC`) behind NAT using outbound HTTPS polling (TCP 443), eliminating the need for inbound firewall rules or port forwarding.
+
+* **Policy-Driven Access Governance:** Enforced standardized naming (`firstname.lastname`), sequential employee IDs (`BNK0501+`), departmental OU placement, RBAC security group assignment (`GRP_<Department>`), and mandatory first-logon password resets across a 502-staff banking directory.
+
+* **Closed-Loop Compliance & Idempotency:** Built bidirectional API feedback where `BankHQ-DC` posts timestamped provisioning logs back onto the Jira ticket and applies an `AD_Provisioned` tag to prevent duplicate execution.
+
+---
+
+### Skills Demonstrated
+
+* **Identity & Access Management (IAM):** Active Directory Domain Services (AD DS), Organizational Unit (OU) design, Role-Based Access Control (RBAC), user lifecycle automation (Joiner workflow), and Segregation of Duties (SoD) approval controls.
+
+* **IT Service Management (ITSM):** Jira Service Management (JSM) portal design, custom schema mapping, approval workflow configuration, and no-code Jira Automation rules.
+
+* **PowerShell & REST API Integration:** Windows PowerShell scripting (`ActiveDirectory` module, `Invoke-RestMethod`), Atlassian REST API v3 authentication (Basic Auth + API Tokens over TLS 1.2), JSON payload parsing, and dynamic field discovery.
+
+* **Hybrid Networking & Virtualization:** Dual-NIC VirtualBox network segmentation (Internal AD network + NAT outbound gateway), Windows Server DNS forwarder configuration, and snapshot-based lab state management.
+
+* **Security & Troubleshooting:** Secrets hygiene (API token rotation and sanitization), JQL query debugging, and end-to-end audit logging.
