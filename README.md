@@ -180,14 +180,14 @@ We need three custom fields (Employee ID, Department, and Job Title) before buil
 
 • Name it Job Title and add these exact 8 options one by one:
 
-	• Corporate Relationship Manager
-	• Treasury & FX Analyst
-	• AML & Risk Compliance Officer
-	• Core Banking & Security Engineer
-	• Financial Control Specialist
-	• Payment & SWIFT Settlement Officer
-	• HR & Talent Partner
-	• Retail Banking Officer
+• Corporate Relationship Manager
+• Treasury & FX Analyst
+• AML & Risk Compliance Officer
+• Core Banking & Security Engineer
+• Financial Control Specialist
+• Payment & SWIFT Settlement Officer
+• HR & Talent Partner
+• Retail Banking Officer
 
 <img width="1916" height="902" alt="image" src="https://github.com/user-attachments/assets/7104de90-bee4-4198-a229-1a9c880585fa" />
 
