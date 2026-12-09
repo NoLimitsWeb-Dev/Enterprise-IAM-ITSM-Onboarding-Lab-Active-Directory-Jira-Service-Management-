@@ -2,7 +2,7 @@
 
 # Apex Commercial Bank HQ — Enterprise IAM & ITSM Onboarding Lab (Active Directory + Jira Service Management)
 
-An end-to-end Identity and Access Management (IAM) and IT Service Management (ITSM) home lab simulating **Apex Commercial Bank HQ (`BankHQ-DC`)** with **500 active employees (`BNK0001`–`BNK0500`)** [0.1.4]. This project integrates an existing **Windows Server 2022 Active Directory Domain Controller** on VirtualBox with **Jira Service Management (JSM)** to enforce role-based access control (RBAC), manager approval gates, and automated PowerShell user provisioning.
+An end-to-end Identity and Access Management (IAM) and IT Service Management (ITSM) home lab simulating **Apex Commercial Bank HQ (`BankHQ-DC`)** with **500 active employees (`BNK0001`–`BNK0500`)**. This project integrates an existing **Windows Server 2022 Active Directory Domain Controller** on VirtualBox with **Jira Service Management (JSM)** to enforce role-based access control (RBAC), manager approval gates, and automated PowerShell user provisioning.
 
 ---
 
@@ -21,12 +21,12 @@ An end-to-end Identity and Access Management (IAM) and IT Service Management (IT
 
 ## Project Overview
 
-In regulated banking environments like **Apex Commercial Bank HQ**, granting system access requires strict audit trails, least-privilege enforcement, and documented management sign-off [0.1.4]. This lab eliminates manual onboarding bottlenecks by connecting a Jira Service Management intake portal directly to a live 500-user Active Directory environment (`BNK0001` through `BNK0500`) [0.1.4].
+In regulated banking environments like **Apex Commercial Bank HQ**, granting system access requires strict audit trails, least-privilege enforcement, and documented management sign-off. This lab eliminates manual onboarding bottlenecks by connecting a Jira Service Management intake portal directly to a live 500-user Active Directory environment (`BNK0001` through `BNK0500`).
 
 ### Key Objectives
-* **Integrate Live Enterprise Scale:** Connect an existing 500-staff Windows Server 2022 Domain Controller (`BankHQ-DC`) across 8 core banking departments to an ITSM ticketing workflow without rebuilding infrastructure [0.1.4].
+* **Integrate Live Enterprise Scale:** Connect an existing 500-staff Windows Server 2022 Domain Controller (`BankHQ-DC`) across 8 core banking departments to an ITSM ticketing workflow without rebuilding infrastructure.
 * **Enforce Compliance Controls:** Require Line Manager approval before unlocking IT provisioning tasks.
-* **Standardize Provisioning:** Generate ready-to-run PowerShell commands using Jira Smart Values that automatically assign the next sequential Employee ID (`BNK0501+`), target Department OU, Job Title, and RBAC Security Group [0.1.4].
+* **Standardize Provisioning:** Generate ready-to-run PowerShell commands using Jira Smart Values that automatically assign the next sequential Employee ID (`BNK0501+`), target Department OU, Job Title, and RBAC Security Group.
 
 ---
 
@@ -75,7 +75,7 @@ Modifying an Active Directory database containing 500 active employee objects (B
 
 2. Select Take Snapshot.... 
 
-3. Name and save your snapshot. Enter Before-Jira-Onboarding-Lab as the snapshot name, add a brief description like "Clean 500-staff AD baseline prior to Jira PowerShell provisioning tests", and click OK.
+3. Name and save your snapshot. Enter **Before-Jira-Onboarding-Lab** as the snapshot name, add a brief description like "Clean 500-staff AD baseline prior to Jira PowerShell provisioning tests", and click OK.
 
 <img width="1271" height="820" alt="image" src="https://github.com/user-attachments/assets/35e78d5a-ef38-47ea-b8b9-b8ce6e821e21" />
 
@@ -110,13 +110,13 @@ The directory houses 500 staff members (BNK0001–BNK0500) structured across 8 c
 
 ## Jira Service Management Configuration
 
-To configure the Apex Bank Staff Onboarding request type in Jira Service Management, create the custom fields first so they can be added as dropdowns to your portal form.
+To configure the Apex Bank Staff Onboarding request type in Jira Service Management, create the custom fields first so they can be added as dropdowns to the portal form.
 
 ### Step 1: Let's Create My Custom Fields
 
 We need three custom fields (Employee ID, Department, and Job Title) before building the form.
 
-1. Click the Settings gear icon in the top-right corner of Jira and select Issues (or Work items).
+1. Click the Settings gear icon in the top-right corner of Jira and select Work items.
 
 <img width="1911" height="952" alt="image" src="https://github.com/user-attachments/assets/ca8ba826-9a8b-424a-ace2-7740ec93f28e" />
 
