@@ -1,8 +1,6 @@
-<img width="1917" height="907" alt="image" src="https://github.com/user-attachments/assets/4071b7a3-afd9-4081-8b4b-6e6a914862c6" />
-
 # Apex Commercial Bank HQ — Enterprise IAM & ITSM Onboarding Lab (Active Directory + Jira Service Management)
 
-An end-to-end Identity and Access Management (IAM) and IT Service Management (ITSM) home lab simulating **Apex Commercial Bank HQ (`BankHQ-DC`)** with **500 active employees (`BNK0001`–`BNK0500`)**. This project integrates an existing **Windows Server 2022 Active Directory Domain Controller** on VirtualBox with **Jira Service Management (JSM)** to enforce role-based access control (RBAC), manager approval gates, and automated PowerShell user provisioning.
+## An end-to-end Identity and Access Management (IAM) and IT Service Management (ITSM) home lab simulating **Apex Commercial Bank HQ (`BankHQ-DC`)** with **500 active employees (`BNK0001`–`BNK0500`)**. This project integrates an existing **Windows Server 2022 Active Directory Domain Controller** on VirtualBox with **Jira Service Management (JSM)** to enforce role-based access control (RBAC), manager approval gates, and automated PowerShell user provisioning.
 
 ---
 
